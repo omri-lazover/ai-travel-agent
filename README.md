@@ -1,6 +1,6 @@
 # AI Travel Agent
 
-We built this trip planner for the AI Agents course at the Technion. You can give it a destination or ask it to find one that fits your budget.
+AI Travel Agent helps you plan a trip to a specific destination or find one that fits your budget.
 
 > We’re flying from New York in June. Where can two of us go for four days for under $1,600? We’d like a beach and good local food.
 
@@ -10,7 +10,9 @@ The agent looks up flights, hotels, weather and nearby attractions. It returns u
 
 A supervisor decides which destination to search next based on the results so far. For each city, the app runs the searches in parallel. Python code checks the proposed prices against the search results and recalculates the totals. If a plan fails verification, the agent can try again.
 
-[Architecture diagram](architecture.png) · [Implementation details](ARCHITECTURE.md)
+![The supervisor coordinates destination searches, budget checks, itinerary planning and verification.](architecture.png)
+
+[Implementation details](ARCHITECTURE.md)
 
 ## Run locally
 
