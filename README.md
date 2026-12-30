@@ -10,7 +10,16 @@ The agent looks up flights, hotels, weather and nearby attractions. It returns u
 
 A supervisor decides which destination to search next based on the results so far. For each city, the app runs the searches in parallel. Python code checks the proposed prices against the search results and recalculates the totals. If a plan fails verification, the agent can try again.
 
-![The supervisor coordinates destination searches, budget checks, itinerary planning and verification.](architecture.png)
+```mermaid
+flowchart TD
+    request([Trip request]) --> supervisor[Supervisor]
+    supervisor --> search[Search destinations]
+    search -->|Results| supervisor
+    supervisor --> draft[Build itineraries]
+    draft --> check{Passes verification?}
+    check -->|No| supervisor
+    check -->|Yes| trips([Trip options])
+```
 
 [Implementation details](ARCHITECTURE.md)
 
